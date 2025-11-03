@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Agency — Book Your Next Trip</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">GV</div>
+      <div class="brand-text">
+        <div class="brand-name">Global Ventures</div>
+        <div class="brand-sub">Travel & Airline Agency</div>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#deals">Deals</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="cta" id="open-booking-shortcut">Book</button>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home" aria-label="Hero section">
+      <div class="hero-content">
+        <span class="small-tag">Explore Your World</span>
+        <h1>Your Journey Begins Here</h1>
+        <h2 class="script">Fly with comfort • Fly with confidence</h2>
+        <p class="lead">
+          Hand-picked fares, flexible cancellations, friendly support. Start by searching flights below.
+        </p>
+        <a class="link-btn" href="#book">See Top Deals</a>
+      </div>
+
+      <!-- Booking card (in hero on larger screens, stacked on small screens) -->
+      <aside class="booking" id="book" aria-labelledby="bookHeading">
+        <h3 id="bookHeading">Quick Flight Search</h3>
+
+        <form id="bookingForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="from">From</label>
+              <input id="from" name="from" type="text" placeholder="City or airport (e.g., Lagos)" value="Lagos" required>
+            </div>
+            <div class="field">
+              <label for="to">To</label>
+              <input id="to" name="to" type="text" placeholder="City or airport (e.g., New York)" value="New York" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="depart">Departure</label>
+              <input id="depart" name="depart" type="date" required>
+            </div>
+            <div class="field">
+              <label for="return">Return (optional)</label>
+              <input id="return" name="return" type="date">
+            </div>
+          </div>
+
+          <div class="row align-end">
+            <div class="field">
+              <label for="class">Class</label>
+              <select id="class" name="class">
+                <option>Economy</option>
+                <option>Premium Economy</option>
+                <option>Business</option>
+                <option>First</option>
+              </select>
+            </div>
+
+            <div class="field passengers">
+              <label>Passengers</label>
+              <div class="passenger-control">
+                <button type="button" class="btn-secondary" id="pass-decr" aria-label="Decrease passengers">−</button>
+                <div id="pass-count" class="pass-count">1</div>
+                <button type="button" class="btn-secondary" id="pass-incr" aria-label="Increase passengers">+</button>
+              </div>
+              <input type="hidden" id="passengers" name="passengers" value="1">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="searchBtn" type="submit">Search Flights</button>
+          </div>
+
+          <div class="helper">Need help? Call <strong>+1 (800) 123-4567</strong></div>
+        </form>
+      </aside>
+    </section>
+
+    <!-- Results / content -->
+    <section class="content container">
+      <div class="main-col">
+        <h3 id="resultsTitle">Search Results</h3>
+
+        <!-- Loader -->
+        <div id="loader" class="loader" hidden>Searching flights…</div>
+
+        <!-- Results list -->
+        <ul id="resultsList" class="results-list" aria-live="polite"></ul>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination" hidden>
+          <button id="prevPage" class="btn-secondary">Prev</button>
+          <div id="pageInfo">Page 1</div>
+          <button id="nextPage" class="btn-secondary">Next</button>
+        </div>
+      </div>
+
+      <aside class="side-col">
+        <div class="card">
+          <strong>Special Offer</strong>
+          <p>Save up to 25% on selected routes. Use code <strong>GVSAVE25</strong>.</p>
+        </div>
+
+        <div class="card">
+          <strong>About Us</strong>
+          <p>Trusted agency with global partners and 24/7 support for your travel needs.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Modal summary -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Flight Summary</h3>
+      <div id="summary" class="summary"></div>
+      <div class="modal-actions">
+        <button id="modalClose" class="btn-secondary">Close</button>
+        <button id="modalConfirm" class="btn-primary">Proceed to Book</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div>
+        <strong>Global Ventures Travel</strong><br>
+        <small>© <span id="year"></span> All rights reserved</small>
+      </div>
+      <div class="footer-links">Follow us • Terms • Privacy</div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
